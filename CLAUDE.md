@@ -4,13 +4,15 @@ Builds and publishes every container image homekube runs (GHCR, `linux/arm64`). 
 
 ## Agent skills
 
+Use a Matt Pocock skill whenever one covers the task (spec, tickets, grilling, glossary/ADRs, triage, PR body, review), in place of hand-writing the equivalent. Many run only as slash commands (`/to-spec`, `/to-tickets`, `/grill-with-docs`, `/triage`): ask the user to run the command.
+
 ### Issue tracker
 
 Read and write issues on `jangroth/homekube-bakery` with the `gh` commands in `docs/agents/issue-tracker.md`.
 
 ### Triage labels
 
-See `docs/agents/triage-labels.md`.
+The default label names; see `docs/agents/triage-labels.md`.
 
 ### Domain docs
 
