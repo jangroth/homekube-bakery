@@ -54,8 +54,33 @@ image_label() {
   docker image inspect --format "{{index .Config.Labels \"$1\"}}" "$IMAGE"
 }
 
-# Uncompressed bytes; `docker image inspect .Size` is compressed under the containerd image store.
+# Sum of the uncompressed layer tars: under the containerd image store `inspect .Size` is compressed and `history` reads high.
 # Usage: image_size [<reference>]   defaults to IMAGE
 image_size() {
-  docker history --human=false --format '{{.Size}}' "${1:-$IMAGE}" | awk '{ s += $1 } END { print s }'
+  local dir layers layer magic total=0 bytes
+  dir=$(mktemp -d)
+  if ! docker save -o "$dir/image.tar" "${1:-$IMAGE}" || ! tar -xf "$dir/image.tar" -C "$dir" ||
+    ! layers=$(jq -er '.[0].Layers[]' "$dir/manifest.json"); then
+    rm -rf "$dir"
+    return 1
+  fi
+  for layer in $layers; do
+    magic=$(head -c 4 "$dir/$layer" | od -An -tx1 | tr -d ' \n')
+    case $magic in
+      1f8b*) bytes=$(gzip -dc "$dir/$layer" | wc -c) ;;
+      28b52ffd) bytes=$(zstd -dc "$dir/$layer" | wc -c) ;;
+      *)
+        if [ "$(dd if="$dir/$layer" bs=1 skip=257 count=5 2>/dev/null)" = ustar ]; then
+          bytes=$(wc -c <"$dir/$layer")
+        else
+          echo "image_size: unrecognised layer format in $layer" >&2
+          rm -rf "$dir"
+          return 1
+        fi
+        ;;
+    esac
+    total=$((total + bytes))
+  done
+  rm -rf "$dir"
+  echo "$total"
 }

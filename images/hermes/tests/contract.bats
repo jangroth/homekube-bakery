@@ -66,6 +66,8 @@ image_config() {
 @test "the uncompressed bytes added over the pinned upstream Hermes image are within the 600 MB budget" {
   upstream=$(upstream_image)
   docker pull -q --platform linux/arm64 "$upstream" >/dev/null
-  added=$(( $(image_size) - $(image_size "$upstream") ))
+  ours=$(image_size)
+  theirs=$(image_size "$upstream")
+  added=$((ours - theirs))
   [ "$added" -le 600000000 ]
 }

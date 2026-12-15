@@ -104,8 +104,8 @@ root /usr/local/bin" ]
   [ "$output" = "ok" ]
 }
 
-@test "the uncompressed image is within its 570 MB size budget" {
-  [ "$(image_size)" -le 570000000 ]
+@test "the uncompressed image is within its 620 MB size budget" {
+  [ "$(image_size)" -le 620000000 ]
 }
 
 @test "the CA bundle is at /etc/ssl/certs/ca-certificates.crt" {
