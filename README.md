@@ -6,10 +6,10 @@ Builds and publishes the container images that [homekube](https://github.com/jan
 
 Public packages on GHCR, `linux/arm64`, with immutable semver tags. [`CONTRACT.md`](CONTRACT.md#consuming-an-image) says how to consume them.
 
-| Image | Reference | Consumer | Status |
-|---|---|---|---|
-| Coder workspace image | `ghcr.io/jangroth/homekube-bakery/coder-workspace` | Coder template | Published |
-| Hermes image | `ghcr.io/jangroth/homekube-bakery/hermes` | herminator | Published |
+| Image | Reference | Latest | Consumer | Status |
+|---|---|---|---|---|
+| Coder workspace image | `ghcr.io/jangroth/homekube-bakery/coder-workspace` | [![coder-workspace latest release](https://img.shields.io/github/v/release/jangroth/homekube-bakery?filter=coder-workspace%2F*&label=)](https://github.com/jangroth/homekube-bakery/releases?q=coder-workspace%2F&expanded=true) | Coder template | Published |
+| Hermes image | `ghcr.io/jangroth/homekube-bakery/hermes` | [![hermes latest release](https://img.shields.io/github/v/release/jangroth/homekube-bakery?filter=hermes%2F*&label=)](https://github.com/jangroth/homekube-bakery/releases?q=hermes%2F&expanded=true) | herminator | Published |
 
 ## Tracked dependencies
 
