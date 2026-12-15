@@ -70,7 +70,7 @@ image_size() {
       1f8b*) bytes=$(gzip -dc "$dir/$layer" | wc -c) ;;
       28b52ffd) bytes=$(zstd -dc "$dir/$layer" | wc -c) ;;
       *)
-        if [ "$(dd if="$dir/$layer" bs=1 skip=257 count=5 2>/dev/null)" = ustar ]; then
+        if tar -tf "$dir/$layer" >/dev/null 2>&1; then
           bytes=$(wc -c <"$dir/$layer")
         else
           echo "image_size: unrecognised layer format in $layer" >&2
