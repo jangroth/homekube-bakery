@@ -35,16 +35,8 @@
       "groupName": "GitHub Actions"
     },
     {
-      "matchDepNames": ["nousresearch/hermes-agent"],
-      "matchCurrentVersion": "/^v0\\./",
-      "matchUpdateTypes": ["minor"],
-      "automerge": false,
-      "dependencyDashboardApproval": true
-    },
-    {
       "matchUpdateTypes": ["major"],
-      "automerge": false,
-      "dependencyDashboardApproval": true
+      "automerge": false
     }
   ]
 }
