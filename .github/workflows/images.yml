@@ -172,3 +172,8 @@ jobs:
           printf '%s\n\n' "\`ghcr.io/$REPOSITORY:$TAG@$DIGEST\`, built from $GITHUB_SHA." | cat - changes.md >notes.md
           gh release create "${{ matrix.image }}/$TAG" manifest.txt --target "$GITHUB_SHA" --latest=false \
             --title "${{ matrix.image }} $TAG" --notes-file notes.md
+      - name: Start homekube-apps' Renovate run
+        if: steps.manifest.outputs.publish == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.RENOVATE_DISPATCH_TOKEN }}
+        run: gh workflow run renovate.yml -R jangroth/homekube-apps
