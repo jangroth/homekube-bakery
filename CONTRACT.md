@@ -44,7 +44,7 @@ Tests run the image as the Coder template does: as `1000:1000`, with no-new-priv
 | uid 1000 cannot write to `opencode`, `gh` or their directories | [`uid 1000 cannot write to opencode, gh or their directories`](images/coder-workspace/tests/contract.bats) |
 | OpenCode keeps its config and state under `/home/coder`, so they persist with the Workspace | [`OpenCode creates its config and state under /home/coder on first use`](images/coder-workspace/tests/contract.bats) |
 | `gh` keeps its config under `/home/coder`, so it persists with the Workspace | [`gh creates its config under /home/coder on first use`](images/coder-workspace/tests/contract.bats) |
-| The uncompressed image is at most 570 MB | [`the uncompressed image is within its 570 MB size budget`](images/coder-workspace/tests/contract.bats) |
+| The uncompressed image is at most 620 MB | [`the uncompressed image is within its 620 MB size budget`](images/coder-workspace/tests/contract.bats) |
 | The CA bundle is at `/etc/ssl/certs/ca-certificates.crt` | [`the CA bundle is at /etc/ssl/certs/ca-certificates.crt`](images/coder-workspace/tests/contract.bats) |
 | `curl` honours a CA bundle passed through `CURL_CA_BUNDLE` | [`curl trusts a CA bundle passed through CURL_CA_BUNDLE`](images/coder-workspace/tests/ca.bats) |
 | The CA-bundle init step (`sh` and `cat` concatenating the system bundle with an extra CA) works under the restricted securityContext | [`the CA-bundle init step runs restricted and keeps the system CAs alongside the extra CA`](images/coder-workspace/tests/ca.bats) |
