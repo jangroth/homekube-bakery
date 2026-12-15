@@ -57,6 +57,7 @@ For each image, CI:
 4. tags the tested digest
 5. checks that the tag pulls anonymously
 6. creates the git tag `<image>/<version>` and its GitHub Release
+7. starts homekube-apps' Renovate run, so the bump PR opens within minutes instead of on its weekly run; if that fails, the job fails, though the release already exists
 
 Only a digest that passed its contract tests is ever tagged.
 
