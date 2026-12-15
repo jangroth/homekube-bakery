@@ -3,6 +3,7 @@
   "extends": ["config:recommended", "customManagers:dockerfileVersions"],
   "automerge": true,
   "automergeType": "pr",
+  "reviewers": ["jangroth"],
   "customManagers": [
     {
       "customType": "regex",
