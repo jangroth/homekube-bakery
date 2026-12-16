@@ -27,7 +27,7 @@ The base images and tools each image pins on `main`. Renovate bumps these rows w
 
 | Dependency | Version |
 |---|---|
-| `nousresearch/hermes-agent` | `v1.0.4` |
+| `nousresearch/hermes-agent` | `v1.0.5` |
 | `debian` | `13-slim` |
 | `cli/cli` | `2.107.0` |
 | `coder/coder` | `2.40.2` |
