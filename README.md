@@ -21,7 +21,7 @@ The base images and tools each image pins on `main`. Renovate bumps these rows w
 |---|---|
 | `debian` | `13-slim` |
 | `anomalyco/opencode` | `2.5.1` |
-| `cli/cli` | `2.107.0` |
+| `cli/cli` | `2.108.0` |
 
 ### Hermes image (`hermes`)
 
@@ -29,7 +29,7 @@ The base images and tools each image pins on `main`. Renovate bumps these rows w
 |---|---|
 | `nousresearch/hermes-agent` | `v1.0.5` |
 | `debian` | `13-slim` |
-| `cli/cli` | `2.107.0` |
+| `cli/cli` | `2.108.0` |
 | `coder/coder` | `2.40.2` |
 
 ## How images are built and published
