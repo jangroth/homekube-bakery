@@ -1,7 +1,7 @@
 FROM debian:13-slim@sha256:353279db7fe205451ab3aaf24621c31ce51c344b72fc8a1e9e8003dc03833747 AS tools
 
 # renovate: datasource=github-releases depName=anomalyco/opencode
-ARG OPENCODE_VERSION=2.6.5
+ARG OPENCODE_VERSION=2.6.6
 # renovate: datasource=github-releases depName=cli/cli
 ARG GH_VERSION=2.108.0
 
