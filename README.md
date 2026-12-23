@@ -20,7 +20,7 @@ The base images and tools each image pins on `main`. Renovate bumps these rows w
 | Dependency | Version |
 |---|---|
 | `debian` | `13-slim` |
-| `anomalyco/opencode` | `2.6.6` |
+| `anomalyco/opencode` | `2.6.7` |
 | `cli/cli` | `2.108.0` |
 
 ### Hermes image (`hermes`)
