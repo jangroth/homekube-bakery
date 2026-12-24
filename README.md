@@ -30,7 +30,7 @@ The base images and tools each image pins on `main`. Renovate bumps these rows w
 | `nousresearch/hermes-agent` | `v1.0.8` |
 | `debian` | `13-slim` |
 | `cli/cli` | `2.108.0` |
-| `coder/coder` | `2.40.3` |
+| `coder/coder` | `2.40.4` |
 
 ## How images are built and published
 

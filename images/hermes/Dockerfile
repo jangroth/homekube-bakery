@@ -3,7 +3,7 @@ FROM debian:13-slim@sha256:faa19aad47c2bab02ff384beff2e98af8a452d6a089015a639b50
 # renovate: datasource=github-releases depName=cli/cli
 ARG GH_VERSION=2.108.0
 # renovate: datasource=github-releases depName=coder/coder
-ARG CODER_VERSION=2.40.3
+ARG CODER_VERSION=2.40.4
 
 RUN apt-get update \
  && apt-get install -y --no-install-recommends curl ca-certificates \
