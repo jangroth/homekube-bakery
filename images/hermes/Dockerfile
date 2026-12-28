@@ -23,7 +23,7 @@ RUN base="https://github.com/coder/coder/releases/download/v${CODER_VERSION}" \
  && awk -v f="$tarball" '$2 == f' "coder_${CODER_VERSION}_checksums.txt" | sha256sum -c - \
  && tar xzf "$tarball" ./coder
 
-FROM nousresearch/hermes-agent:v1.1.1@sha256:ddd4943cdf27b97202d3d045490bc4413cddfffd7d91ba7b04f06964b977ec6f
+FROM nousresearch/hermes-agent:v1.1.2@sha256:9f8dd7b15c93167a77a9fc0b72eca822d1ff35c322f5cdd0381c3bb18ca3d312
 
 LABEL org.opencontainers.image.source=https://github.com/jangroth/homekube-bakery
 
